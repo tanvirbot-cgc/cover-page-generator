@@ -101,6 +101,46 @@ body{margin:0;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://
 @keyframes spin{to{transform:rotate(360deg)}}
 </style>
 <main class="wrap">
+<style>
+.nt{grid-column:1/-1;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:14px;box-shadow:0 1px 2px rgba(20,22,70,.06),0 14px 34px rgba(20,22,70,.09);overflow:hidden}
+.nt[hidden]{display:none}
+.nth{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 22px;background:linear-gradient(90deg,light-dark(#fff7e2,#2e2714),transparent);border-bottom:1px solid var(--line)}
+.nth h2{margin:0;font-size:17.5px;display:flex;align-items:center;gap:10px}
+.nth h2 i{width:32px;height:32px;border-radius:9px;background:var(--gold);display:grid;place-items:center;flex:none}
+.nth h2 i svg{width:18px;height:18px}
+.st{font-size:13.5px;font-weight:700;padding:4px 12px;border-radius:999px;white-space:nowrap}
+.st.soon{background:light-dark(#fdeeee,#3a1a22);color:light-dark(#b3171d,#ff9a9e);border:1px solid light-dark(#f4c4c6,#6a2a35)}
+.st.today{background:var(--red);color:#fff}
+.st.past{background:var(--tint);color:var(--muted)}
+.ntb{padding:16px 22px 18px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
+@media(max-width:700px){.ntb{grid-template-columns:minmax(0,1fr)}}
+.ntl{display:grid;gap:10px}
+.ntr{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px;font-size:15px;line-height:1.5}
+.ntr span{color:var(--muted)}.ntr b{font-weight:700}
+.ntr small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.req{border-radius:12px;background:var(--tint);padding:12px 14px}
+.req h3{margin:0 0 8px;font-size:15px}
+.req ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.req li{display:flex;gap:9px;align-items:flex-start;font-size:14.5px;line-height:1.5}
+.req li svg{width:18px;height:18px;flex:none;margin-top:2px;color:var(--accent)}
+.req li.must b{color:light-dark(#b3171d,#ff9a9e)}
+.nt.past{opacity:.75}
+</style>
+<section class="nt" id="nt" aria-labelledby="nth">
+<div class="nth"><h2 id="nth"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></i>অ্যাসাইনমেন্ট জমার নোটিশ</h2><span class="st" id="nst"></span></div>
+<div class="ntb">
+<div class="ntl">
+<div class="ntr"><span>বিষয়</span><b>ইসলামী দাওয়াহ পরিচিতি<small>Introduction to Islamic Dawah</small></b></div>
+<div class="ntr"><span>নতুন কোড</span><b>৮২১১৮৫৫</b></div>
+<div class="ntr"><span>জমার তারিখ</span><b>০৯/১২/২০২৬, বুধবার</b></div>
+<div class="ntr"><span>শ্রেণি</span><b>অনার্স ১ম বর্ষ</b></div>
+</div>
+<div class="req"><h3>সাথে যা আনতে হবে</h3><ul>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span>কভার পেজসহ অ্যাসাইনমেন্ট</span></li>
+<li class="must"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg><span><b>রেজিস্ট্রেশন কার্ড</b> (সকল শিক্ষার্থীর জন্য বাধ্যতামূলক)</span></li>
+</ul></div>
+</div>
+</section>
 <section class="card" aria-labelledby="fh">
 <div class="ch"><h2 id="fh"><i><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></i>শিক্ষার্থীর তথ্য</h2></div>
 <div class="iab" id="iab" hidden><b>ডাউনলোড করতে Chrome এ খুলুন:</b> উপরে ডানে ⋮ চেপে “Open in Chrome / ব্রাউজারে খুলুন” দিন।</div>
@@ -214,6 +254,13 @@ const DEPT="ইসলামিক স্টাডিজ বিভাগ", SESSIO
 const $=id=>document.getElementById(id);
 const BD="০১২৩৪৫৬৭৮৯";
 const toBnDigits=s=>String(s).replace(/[0-9]/g,d=>BD[d]);
+/* ---- নোটিশের অবস্থা (জমার তারিখ অনুযায়ী নিজে নিজে বদলায়) ---- */
+(()=>{const due=new Date(2026,11,9),n=new Date(),t=new Date(n.getFullYear(),n.getMonth(),n.getDate());const d=Math.round((due-t)/864e5),el=$("nst"),nt=$("nt");
+ if(d>1){el.textContent=`আর ${toBnDigits(d)} দিন বাকি`;el.className="st soon"}
+ else if(d===1){el.textContent="আগামীকাল জমা";el.className="st soon"}
+ else if(d===0){el.textContent="আজ জমা";el.className="st today"}
+ else{el.textContent="জমার সময় শেষ";el.className="st past";nt.classList.add("past")}})();
+
 const toEnDigits=s=>String(s).replace(/[০-৯]/g,d=>BD.indexOf(d));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
